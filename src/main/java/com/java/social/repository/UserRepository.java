@@ -27,14 +27,13 @@ public class UserRepository{
 		em.close();
 	}
 
-	public User login(String username, String password) {
+	public User login(String username) {
 		EntityManager em=JPAUtils.getEntityManager();
 	    try {
 	        return em.createQuery(
-	                "SELECT u FROM User u WHERE u.username = :u AND u.password = :p",
+	                "SELECT u FROM User u WHERE u.username = :u",
 	                User.class)
 	            .setParameter("u", username)
-	            .setParameter("p", password)
 	            .getSingleResult();
 	    } catch (Exception e) {
 	        return null;
@@ -43,7 +42,7 @@ public class UserRepository{
 	    }
 	}
 
-	public List<User> searchByUsername(String keyword) {
+	public List<User> findByUsername(String keyword) {
 		EntityManager em=JPAUtils.getEntityManager();
 		List<User> users = em.createQuery("SELECT u FROM User u WHERE u.username LIKE :kw", User.class)
 				.setParameter("kw", "%" + keyword + "%").getResultList();

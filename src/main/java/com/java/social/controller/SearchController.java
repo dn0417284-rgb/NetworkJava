@@ -35,9 +35,5 @@ public class SearchController {
         return "search";
     }
 
-    @GetMapping("/test")
-    @ResponseBody
-    public String test() {
-        return "WORKING";
-    }
+   
 }
