@@ -50,5 +50,12 @@ public class UserRepository{
 		em.close();
 		return users;
 	}
+	public User findById(int id) {
+		EntityManager em=JPAUtils.getEntityManager();
+		User users = em.createQuery("SELECT u FROM User u WHERE u.id = :id", User.class)
+				.setParameter("id", id).getSingleResult();
+		em.close();
+		return users;
+	}
 
 }

@@ -21,10 +21,11 @@ public class PostRepository {
 	    em.getTransaction().commit();
 	    em.close();
 	}
+	//lấy danh sách bài đăng của những người đã follow
 	public List<Post> getNewsFeed(int userId) {
 		 EntityManager em=JPAUtils.getEntityManager();
 	    List<Integer> followingIds = em.createQuery(
-	            "SELECT f.followedUserId FROM Follow f WHERE f.followingUserId = :id",
+	            "SELECT f.id.followedUserId FROM Follow f WHERE f.id.followingUserId = :id",
 	            Integer.class)
 	        .setParameter("id", userId)
 	        .getResultList();
@@ -39,6 +40,13 @@ public class PostRepository {
 
 	    em.close();
 	    return posts;
+	}
+	//Lấy danh sách tất cả các bài đăng
+	public List<Post> getAllPost(){
+		EntityManager em=JPAUtils.getEntityManager();
+		List<Post> listAllPost=em.createQuery("SELECT p FROM Post p ORDER BY p.createdAt DESC").getResultList();
+		em.close();
+		return listAllPost;
 	}
 	// Tìm theo title
     public List<Post> findByTitleContainingIgnoreCase(String keyword) {
